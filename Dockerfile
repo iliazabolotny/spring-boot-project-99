@@ -6,6 +6,8 @@ WORKDIR /
 
 COPY ./ .
 
+RUN chmod +x ./gradlew
+
 RUN ./gradlew --no-daemon dependencies
 
 RUN ./gradlew --no-daemon build
