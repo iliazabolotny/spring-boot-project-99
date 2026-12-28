@@ -13,6 +13,6 @@ public class AppApplication {
 
 	 @GetMapping("/welcome")
      public String welcome() {
-            return 'Welcome to Spring';
+            return "Welcome to Spring";
      }
 }
