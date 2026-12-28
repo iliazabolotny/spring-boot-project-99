@@ -37,5 +37,11 @@ cd spring-boot-project-99
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
 
-## DEMO
+## DEMO VERSION
 https://spring-boot-project-99-txvj.onrender.com/
+
+# Менеджер задач (Java)
+
+[![Java CI](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml)
+
+[![Hexlet Check](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions)
