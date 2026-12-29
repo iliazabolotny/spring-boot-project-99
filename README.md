@@ -1,6 +1,7 @@
 # Менеджер задач (Java)
 
 [![hexlet-check](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions)
+[![Java CI](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml)
 
 На практике узнаете про проектирование баз данных, связи между сущностями, PaaS, ORM, мониторинг ошибок, Swagger, фреймворк Spring.
 
@@ -39,9 +40,3 @@ cd spring-boot-project-99
 
 ## DEMO VERSION
 https://spring-boot-project-99-txvj.onrender.com/
-
-# Менеджер задач (Java)
-
-[![Java CI](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/ci.yml)
-
-[![Hexlet Check](https://github.com/iliazabolotny/spring-boot-project-99/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/iliazabolotny/spring-boot-project-99/actions)
