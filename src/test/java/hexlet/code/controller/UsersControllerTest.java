@@ -23,9 +23,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.springframework.security.test.context.support.WithMockUser;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser
 public class UsersControllerTest {
     @Autowired private MockMvc mockMvc;
 
@@ -86,6 +89,7 @@ public class UsersControllerTest {
         testUser.setPassword("password123");
 
         var request = post("/api/users")
+                .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(om.writeValueAsString(testUser));
 
@@ -123,6 +127,7 @@ public class UsersControllerTest {
         dto.setEmail(JsonNullable.of("user@gmail.com"));
         dto.setPassword(JsonNullable.of("password1"));
         var request = put("/api/users/" + testUser.getId())
+                .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(om.writeValueAsString(dto));
 
@@ -146,7 +151,7 @@ public class UsersControllerTest {
                 .supply(Select.field(User::getPassword), () -> faker.credentials().password())
                 .create();
         userRepository.save(testUser);
-        mockMvc.perform(delete("/api/users/" + testUser.getId()))
+        mockMvc.perform(delete("/api/users/" + testUser.getId()).with(csrf()))
                 .andExpect(status().isNoContent());
         assertThat(userRepository.existsById(testUser.getId())).isFalse();
     }
