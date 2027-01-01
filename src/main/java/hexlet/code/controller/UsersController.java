@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/users")
 @AllArgsConstructor
-public class UserController {
+public class UsersController {
     @Autowired
     private final UserService userService;
 
