@@ -13,7 +13,11 @@ public abstract class JsonNullableMapper {
     }
 
     public <T> T unwrap(JsonNullable<T> jsonNullable) {
-        return jsonNullable == null ? null : jsonNullable.orElse(null);
+        if (jsonNullable == null) {
+            return null;
+        }
+
+        return jsonNullable.orElse(null);
     }
 
     @Condition
