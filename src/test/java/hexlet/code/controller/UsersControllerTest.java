@@ -1,5 +1,6 @@
 package hexlet.code.controller;
 
+import hexlet.code.dto.user.UserCreateDTO;
 import hexlet.code.dto.user.UserUpdateDTO;
 import hexlet.code.model.User;
 import hexlet.code.repository.UserRepository;
@@ -78,18 +79,21 @@ public class UsersControllerTest {
 
     @Test
     public void testCreate() throws Exception {
-        var testUser = Instancio.of(User.class)
-                .ignore(Select.field(User::getId))
-                .supply(Select.field(User::getEmail), () -> faker.internet().emailAddress())
-                .supply(Select.field(User::getFirstName), () -> faker.lorem().word())
-                .supply(Select.field(User::getLastName), () -> faker.lorem().word())
-                .supply(Select.field(User::getPassword), () -> faker.credentials().password())
-                .create();
+        var testUser = new UserCreateDTO();
+        testUser.setFirstName(faker.lorem().word());
+        testUser.setLastName(faker.lorem().word());
+        testUser.setEmail(faker.internet().emailAddress());
+        testUser.setPassword("password123");
+
         var request = post("/api/users")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(om.writeValueAsString(testUser));
 
-        var response = mockMvc.perform(request).andExpect(status().isCreated()).andReturn().getResponse();
+        var response = mockMvc.perform(request)
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse();
+
         var body = response.getContentAsString();
 
         assertThatJson(body).and(
@@ -129,7 +133,7 @@ public class UsersControllerTest {
         assertThat(foundUser.isPresent()).isTrue();
         assertThat(foundUser.get().getFirstName()).isEqualTo(dto.getFirstName().get());
         assertThat(foundUser.get().getLastName()).isEqualTo(dto.getLastName().get());
-        assertThat(foundUser.get().getEmail()).isEqualTo(testUser.getEmail());
+        assertThat(foundUser.get().getEmail()).isEqualTo(dto.getEmail().get());
     }
 
     @Test
