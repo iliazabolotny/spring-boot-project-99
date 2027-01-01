@@ -1,6 +1,7 @@
-package hexlet.code.app.dto.user;
+package hexlet.code.dto.user;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,7 +14,9 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class UserResponseDTO {
     private Long id;
+    @NotBlank
     private String firstName;
+    @NotBlank
     private String lastName;
 
     @NotNull

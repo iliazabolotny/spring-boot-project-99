@@ -1,8 +1,9 @@
-package hexlet.code.app.controller;
+package hexlet.code.controller;
 
-import hexlet.code.app.dto.user.UserDTO;
-import hexlet.code.app.dto.user.UserResponseDTO;
-import hexlet.code.app.service.UserService;
+import hexlet.code.dto.user.UserCreateDTO;
+import hexlet.code.dto.user.UserResponseDTO;
+import hexlet.code.dto.user.UserUpdateDTO;
+import hexlet.code.service.UserService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,13 +37,13 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponseDTO create(@Valid @RequestBody UserDTO dto) {
+    public UserResponseDTO create(@Valid @RequestBody UserCreateDTO dto) {
         return userService.create(dto);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public UserResponseDTO update(@PathVariable Long id, @Valid @RequestBody UserDTO dto) {
+    public UserResponseDTO update(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO dto) {
         return userService.update(dto, id);
     }
 

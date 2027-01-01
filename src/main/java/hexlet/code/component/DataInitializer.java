@@ -1,7 +1,7 @@
-package hexlet.code.app.component;
+package hexlet.code.component;
 
-import hexlet.code.app.dto.user.UserDTO;
-import hexlet.code.app.service.UserService;
+import hexlet.code.dto.user.UserCreateDTO;
+import hexlet.code.service.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
@@ -21,7 +21,7 @@ public class DataInitializer implements ApplicationRunner {
             return;
         }
 
-        var admin = new UserDTO();
+        var admin = new UserCreateDTO();
         admin.setEmail(email);
         admin.setPassword("qwerty");
         userService.create(admin);
