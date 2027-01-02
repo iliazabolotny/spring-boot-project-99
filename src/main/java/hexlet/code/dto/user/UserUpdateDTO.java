@@ -24,7 +24,7 @@ public class UserUpdateDTO {
     @NotNull
     private JsonNullable<String> email;
 
-    @Size(min = 8)
+    @Size(min = 4)
     @NotNull
     private JsonNullable<String> password;
 }

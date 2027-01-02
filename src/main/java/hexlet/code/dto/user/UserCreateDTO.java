@@ -15,9 +15,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserCreateDTO {
-    @NotBlank
     private String firstName;
-    @NotBlank
     private String lastName;
 
     @NotNull
@@ -25,6 +23,6 @@ public class UserCreateDTO {
     private String email;
 
     @NotNull
-    @Size(min = 8)
+    @Size(min = 4)
     private String password;
 }

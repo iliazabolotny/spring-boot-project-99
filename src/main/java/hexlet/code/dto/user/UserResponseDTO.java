@@ -16,9 +16,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class UserResponseDTO {
     private Long id;
-    @NotBlank
     private String firstName;
-    @NotBlank
     private String lastName;
 
     @NotNull

@@ -4,6 +4,7 @@ import hexlet.code.dto.user.UserCreateDTO;
 import hexlet.code.dto.user.UserResponseDTO;
 import hexlet.code.dto.user.UserUpdateDTO;
 import hexlet.code.model.User;
+
 import org.mapstruct.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,10 +26,10 @@ public abstract class UserMapper {
 
     public abstract void update(UserUpdateDTO dto, @MappingTarget User model);
 
-    @BeforeMapping
-    public void encryptPassword(UserCreateDTO dto) {
+    @AfterMapping
+    public void encryptPassword(UserCreateDTO dto, @MappingTarget User user) {
         var password = dto.getPassword();
-        dto.setPassword(passwordEncoder.encode(password));
+        user.setPassword(passwordEncoder.encode(password));
     }
 
     @BeforeMapping
